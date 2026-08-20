@@ -1,0 +1,45 @@
+[Unit]
+Description=OpenClaw LAN Chat
+After=network-online.target pdf-toolbox-worker.service
+Wants=network-online.target pdf-toolbox-worker.service
+
+[Service]
+Type=simple
+User=lan-chat
+Group=lan-chat
+WorkingDirectory=/data/openclaw/lan-chat/app
+EnvironmentFile=/data/openclaw/lan-chat/secrets/lan-chat.env
+ExecStart=/data/openclaw/lan-chat/app/lan-chat serve
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=20s
+UMask=0077
+
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectProc=invisible
+ProtectSystem=strict
+ReadOnlyPaths=/data/openclaw/lan-chat/app
+ReadOnlyPaths=/data/openclaw/lan-chat/secrets
+ReadWritePaths=/data/openclaw/lan-chat/data
+ReadWritePaths=/data/openclaw/lan-chat/backups
+ReadWritePaths=/data/openclaw/lan-chat/exchange
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

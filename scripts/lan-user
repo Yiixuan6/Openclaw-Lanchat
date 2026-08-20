@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+operator_home="${LAN_CHAT_OPERATOR_HOME:-/home/lan-chat-admin}"
+exec sudo "${operator_home}/lan-chat-account-ui.sh" "$@"

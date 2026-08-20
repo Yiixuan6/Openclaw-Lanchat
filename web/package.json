@@ -1,0 +1,28 @@
+{
+  "name": "lan-chat-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.18.x",
+    "npm": "11.16.x"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "svelte-check --tsconfig ./tsconfig.json && tsc6 -p ./tsconfig.node.json",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.1.2",
+    "@types/node": "24.13.3",
+    "svelte": "5.56.4",
+    "svelte-check": "4.7.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vite": "8.1.5"
+  },
+  "dependencies": {
+    "dompurify": "3.4.12",
+    "marked": "18.0.7"
+  }
+}
